@@ -1,0 +1,36 @@
+/**
+ * Design tokens from the SU design system (Figma Variables, ROTA card language).
+ * Calm and light: white surfaces, grey ink, pink kept for the answer and the selection.
+ */
+:root {
+  /* Colour */
+  --su-background: #fef9fc; /* Background */
+  --su-card: #ffffff; /* ROTA cards are pure white */
+  --su-tint: #ffecf6; /* Box White C, selected tile */
+  --su-line: #ead7e1; /* Light Gray, borders */
+  --su-control: #f5f0f3; /* Neutral control fill: Off-White biased towards the brand pink */
+  --su-control-press: #ead7e1; /* Light Gray */
+  --su-primary: #e2007d; /* Primary-1000 */
+  --su-primary-press: #990055; /* Secondary-300 */
+  --su-pink-light: #ff66ba; /* Secondary-700 */
+  --su-ink: #313131; /* Grey ink 1 */
+  --su-ink-2: #626262; /* Grey ink 2 */
+  --su-ink-3: #939393; /* Grey ink 3, non-text marks only */
+  --su-success: #05cd99; /* Success */
+  --su-warning: #e3c700; /* Warning */
+  --su-white: #ffffff;
+  --su-veil: rgba(254, 249, 252, 0.78); /* Light frosted veil behind menus */
+
+  /* Shape and elevation */
+  --su-radius-card: 20px; /* ROTA dashboard cards */
+  --su-radius-control: 12px; /* ROTA buttons */
+  --su-radius-tag: 8px; /* ROTA shift blocks */
+  --su-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --su-shadow-float: 0 6px 24px rgba(49, 0, 27, 0.14);
+
+  /* Type: DM Sans throughout, hierarchy by weight (ROTA interface face) */
+  --font-ui: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing */
+  --space-page: 20px;
+}

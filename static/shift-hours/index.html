@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe3f1">
+  <meta name="color-scheme" content="light">
+  <title>Shift Hours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Nunito:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/bubble-menu.css">
+  <link rel="stylesheet" href="css/wheel-picker.css">
+</head>
+<body>
+  <div class="app">
+    <header class="appbar">
+      <div>
+        <span class="appbar__org" id="today">TUSU</span>
+        <h1 class="appbar__title">Shift Hours</h1>
+      </div>
+      <div class="appbar__actions">
+        <button class="bar-btn" id="reset" type="button" aria-label="Clear times">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+        <button class="bar-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Sound on">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 5 6.5 9H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2.5l4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M11 5 6.5 9H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2.5l4.5 4z"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="hero" aria-live="polite" aria-label="Hours worked">
+      <section class="card summary">
+        <p class="summary__caption">Write on the board</p>
+        <p class="summary__hours is-empty" id="result-hours">0,00</p>
+        <ul class="list">
+          <li class="list__row"><span class="list__label">Time worked</span><span class="list__value" id="result-duration"></span></li>
+          <li class="list__row"><span class="list__label">Shift</span><span class="list__value" id="result-range"></span></li>
+        </ul>
+      </section>
+      <p class="note" id="result-note-wrap" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm-1 7h2v6h-2V9zm0 8h2v2h-2v-2z"/></svg>
+        <span id="result-note"></span>
+      </p>
+    </main>
+
+    <section class="dock" aria-label="Shift times">
+      <div class="tiles" id="tiles" data-selected="start">
+        <div class="tiles__thumb" aria-hidden="true"></div>
+        <div class="tile-wrap">
+          <button class="tile" id="tile-start" type="button" aria-pressed="true" aria-describedby="gesture-hint">
+            <span class="tile__label">Start</span>
+            <span class="tile__value" id="value-start">--:--</span>
+            <span class="tile__hint" id="hint-start">Not set</span>
+          </button>
+        </div>
+        <div class="tile-wrap">
+          <button class="tile" id="tile-finish" type="button" aria-pressed="false" aria-describedby="gesture-hint">
+            <span class="tile__label">Finish</span>
+            <span class="tile__value" id="value-finish">--:--</span>
+            <span class="tile__hint" id="hint-finish"></span>
+          </button>
+          <button class="chip" id="finish-now" type="button" aria-label="Set finish to now" hidden>Now</button>
+        </div>
+      </div>
+
+      <div class="adjust">
+        <button class="step" type="button" data-delta="-15" aria-label="Back 15 minutes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>15 min</button>
+        <button class="step" type="button" data-delta="15" aria-label="Forward 15 minutes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>15 min</button>
+      </div>
+
+      <p class="hint" id="gesture-hint">Tap to choose, double-tap to type, hold for quick pick</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden>
+    <span id="toast-text"></span>
+    <button type="button" id="toast-undo">Undo</button>
+  </div>
+
+  <div class="bm" id="bubble-menu" aria-hidden="true"></div>
+  <div class="sheet" id="wheel-sheet"></div>
+
+  <script src="js/core/TimeMath.js"></script>
+  <script src="js/core/ShiftStore.js"></script>
+  <script src="js/services/FeedbackService.js"></script>
+  <script src="js/ui/PressGestures.js"></script>
+  <script src="js/ui/RulerModel.js"></script>
+  <script src="js/ui/BubbleGeometry.js"></script>
+  <script src="js/ui/RulerView.js"></script>
+  <script src="js/ui/BubbleMenu.js"></script>
+  <script src="js/ui/WheelPicker.js"></script>
+  <script src="js/App.js"></script>
+</body>
+</html>
